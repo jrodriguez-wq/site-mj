@@ -769,3 +769,15 @@
   }
 
 }
+
+/* Chat de HubSpot: no tapar los botones de la página de modelo en móvil (nunca con el chat abierto) */
+@media (max-width: 767px) {
+  #hubspot-messages-iframe-container {
+    transition: opacity 0.2s ease-out, visibility 0.2s;
+  }
+
+  html[data-cta-under-chat]:not(.hs-messages-widget-open) #hubspot-messages-iframe-container {
+    opacity: 0 !important;
+    visibility: hidden !important;
+  }
+}

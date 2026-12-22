@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect, useCallback } from "react";
+import { useState, useMemo, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Bed, Bath, Square, Car, ChevronLeft, ChevronRight, X, Maximize2, Calendar } from "lucide-react";
@@ -85,6 +85,23 @@ export const ModelPageContent = ({ modelData }: ModelPageContentProps) => {
       return newIndex;
     });
   }, [images, galleryImages]);
+
+  // El chat flota sobre la franja inferior: en móvil se oculta mientras los botones pasan por ahí (globals.css)
+  const ctaRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const cta = ctaRef.current;
+    if (!cta) return;
+    const root = document.documentElement;
+    const observer = new IntersectionObserver(
+      ([entry]) => root.toggleAttribute("data-cta-under-chat", entry.isIntersecting),
+      { rootMargin: "-80% 0px 0px 0px" }
+    );
+    observer.observe(cta);
+    return () => {
+      observer.disconnect();
+      root.removeAttribute("data-cta-under-chat");
+    };
+  }, []);
 
   // Navegación con teclado en la galería
   useEffect(() => {
@@ -254,7 +271,7 @@ export const ModelPageContent = ({ modelData }: ModelPageContentProps) => {
                 </p>
               </CardHeader>
               <CardContent className="p-5 sm:p-6 pt-0 space-y-4">
-                <div className="flex flex-col gap-2">
+                <div ref={ctaRef} className="flex flex-col gap-2">
                   <Button asChild className="w-full font-semibold">
                     <Link href="/schedule-appointment">
                       <Calendar className="mr-2 h-4 w-4" aria-hidden />
