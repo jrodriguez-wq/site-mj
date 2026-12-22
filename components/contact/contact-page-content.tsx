@@ -146,14 +146,6 @@ export const ContactPageContent = () => {
                         >
                           {CONTACT_INFO.phoneDisplay}
                         </a>
-                        {CONTACT_INFO.phoneSecondary && (
-                          <a
-                            href={`tel:${CONTACT_INFO.phoneSecondary.replace(/\s/g, "")}`}
-                            className="text-sm sm:text-base font-black hover:text-primary transition-colors block break-words"
-                          >
-                            {CONTACT_INFO.phoneSecondary} <span className="text-muted-foreground font-normal">({CONTACT_INFO.phoneSecondaryLabel})</span>
-                          </a>
-                        )}
                       </div>
                     </div>
                   </div>

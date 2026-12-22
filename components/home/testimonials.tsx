@@ -75,9 +75,9 @@ export const Testimonials = () => {
           </div>
         </AnimatedSection>
 
-        <div className="grid gap-6 sm:gap-8 md:gap-10 lg:gap-12 md:grid-cols-2 lg:grid-cols-3">
+        <div className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:-mx-5 sm:px-5 md:mx-0 md:grid md:overflow-visible md:px-0 md:pb-0 md:gap-10 lg:gap-12 md:grid-cols-2 lg:grid-cols-3">
           {TESTIMONIALS.map((testimonial, index) => (
-            <AnimatedCard key={index} index={index}>
+            <AnimatedCard key={index} index={index} className="w-[85%] shrink-0 snap-center md:w-auto">
               <Card className="group relative overflow-hidden border-2 bg-card hover:shadow-2xl transition-all duration-200 p-0 flex flex-col h-full">
               <div className="relative h-64 sm:h-72 md:h-80 lg:h-96 bg-muted/30 overflow-hidden">
                 <Image
@@ -85,7 +85,7 @@ export const Testimonials = () => {
                   alt={`${testimonial.name} - M.J. Newell Homes testimonial`}
                   fill
                   className="object-cover"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  sizes="(max-width: 767px) 85vw, (max-width: 1200px) 50vw, 33vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4 flex items-center gap-2 text-white">

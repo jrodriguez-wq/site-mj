@@ -3,7 +3,6 @@ import Script from "next/script";
 import { Geist, Geist_Mono, Outfit, DM_Sans, Pacifico } from "next/font/google";
 import "./globals.css";
 import { defaultMetadata, SEO_CONFIG } from "@/config/seo";
-import { getCloudinaryImageUrl } from "@/lib/cloudinary";
 import { StructuredDataComponent } from "@/components/seo/structured-data";
 import {
   generateOrganizationStructuredData,
@@ -109,24 +108,13 @@ export default function RootLayout({
             no CDN request is ever made. Having them wastes a connection slot.
             Rule: only preconnect origins that load in the first 2 seconds.     */}
         <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />
-        <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="anonymous" />
-        <link rel="preconnect" href="https://js.hs-scripts.com" crossOrigin="anonymous" />
 
         {/* ── DNS prefetch for below-fold 3rd parties ───────────────────────── */}
+        <link rel="dns-prefetch" href="https://js.hs-scripts.com" />
         <link rel="dns-prefetch" href="https://js.hsforms.net" />
         <link rel="dns-prefetch" href="https://static.hsappstatic.net" />
         <link rel="dns-prefetch" href="https://meetings.hubspot.com" />
         <link rel="dns-prefetch" href="https://connect.facebook.net" />
-
-        {/* ── Preload LCP hero image ─────────────────────────────────────────── */}
-        <link
-          rel="preload"
-          href={getCloudinaryImageUrl("/img/hero/1w5a0754-e4.webp")}
-          as="image"
-          type="image/webp"
-          fetchPriority="high"
-        />
-        
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${outfit.variable} ${dmSans.variable} ${pacifico.variable}`}
@@ -149,13 +137,6 @@ export default function RootLayout({
           id="hs-script-loader"
           strategy="lazyOnload"
           src="https://js.hs-scripts.com/50215941.js"
-        />
-        
-        {/* HubSpot Meetings Embed Script - Precargar para mejor rendimiento */}
-        <Script
-          id="hs-meetings-embed"
-          strategy="afterInteractive"
-          src="https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js"
         />
       </body>
     </html>

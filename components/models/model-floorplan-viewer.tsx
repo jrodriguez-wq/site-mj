@@ -93,10 +93,11 @@ export const ModelFloorplanViewer = ({ name, plan2d, sheet, measures, garageLabe
 
         {measures && (
           <FloorplanMeasures
-            livingArea={measures.livingArea}
-            entry={measures.entry}
-            garage={measures.garage}
-            garageLabel={garageLabel}
+            livingArea={measures.unit1?.livingArea ?? measures.livingArea}
+            entry={measures.unit1?.entry ?? measures.entry}
+            garage={measures.unit1?.garage ?? measures.garage}
+            garageLabel={measures.unit1 ? "1-Car Garage" : garageLabel}
+            unitTotal={measures.unit1?.total}
             lanai={measures.lanai}
             totalArea={measures.totalArea}
             className="relative md:static md:w-full shadow-none"

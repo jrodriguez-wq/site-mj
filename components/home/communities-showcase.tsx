@@ -13,10 +13,10 @@ const COMMUNITIES_CONFIG = [
   {
     nameKey: "labelle",
     name: "LaBelle",
-    description: "Rural charm, outdoor recreation, and affordable new construction. Acre+ lots, no HOA.",
+    description: "Rural charm, outdoor recreation, and affordable new construction. Quarter-acre lots, no HOA.",
     href: "/communities/labelle",
     image: getCloudinaryImageUrl("/recursos/shutterstock-1065297917.webp"),
-    features: ["Acre+ lots", "No HOA", "Family-friendly"],
+    features: ["Quarter-acre lots", "No HOA", "Family-friendly"],
     exploreText: "Explore LaBelle",
     alt: "New homes in LaBelle, Florida - Home builder LaBelle - New construction homes by M.J. Newell Homes",
   },

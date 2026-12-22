@@ -62,6 +62,7 @@ const heroSlidesConfig: HeroSlideConfig[] = [
 export const HeroSlider = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [preloadNext, setPreloadNext] = useState(false);
 
   const heroSlides = useMemo(() =>
     heroSlidesConfig.map((slide) => ({
@@ -92,6 +93,12 @@ export const HeroSlider = () => {
     return () => clearInterval(interval);
   }, [heroSlides.length]);
 
+  // La siguiente foto se pide cuando la primera ya no compite por la red
+  useEffect(() => {
+    const timer = setTimeout(() => setPreloadNext(true), 8000);
+    return () => clearTimeout(timer);
+  }, []);
+
   const handleSlideChange = (index: number) => {
     setIsTransitioning(true);
     setTimeout(() => {
@@ -103,7 +110,7 @@ export const HeroSlider = () => {
   const currentSlide = heroSlides[currentIndex];
 
   return (
-    <section className="relative w-full h-[500px] sm:h-[600px] md:h-[700px] lg:h-[800px] overflow-hidden pb-16">
+    <section className="relative w-full min-h-[500px] sm:h-[600px] md:h-[700px] lg:h-[800px] overflow-hidden sm:pb-16">
       {/* Background Images - Slider
           Only render: active slide + next slide (preload).
           Slides 2+ are NOT in the DOM until needed — reduces initial payload ~400 KiB.
@@ -112,7 +119,7 @@ export const HeroSlider = () => {
         {heroSlides.map((slide, index) => {
           const nextIndex = (currentIndex + 1) % heroSlides.length;
           // Skip rendering slides that are neither active nor next
-          if (index !== currentIndex && index !== nextIndex) return null;
+          if (index !== currentIndex && !(preloadNext && index === nextIndex)) return null;
 
           const alts = [
             "New construction homes in Florida - Rent to Own with $0 down payment - M.J. Newell Homes",
@@ -173,7 +180,7 @@ export const HeroSlider = () => {
       </div>
 
       {/* Content */}
-      <div className="relative z-20 w-full h-full flex items-start sm:items-center pt-24 sm:pt-0">
+      <div className="relative z-20 w-full h-full flex items-start sm:items-center pt-12 sm:pt-0">
         <div className="container mx-auto px-4 sm:px-6 md:px-8 lg:px-12">
           <div className="max-w-4xl pb-16 sm:pb-0">
             <div
@@ -204,7 +211,7 @@ export const HeroSlider = () => {
               {/* Rotating hero lines (not H1) — visual emphasis preserved */}
               <p
                 className={cn(
-                  "text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-black tracking-tight leading-[0.95] sm:leading-[0.9] text-white m-0",
+                  "hidden sm:block text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-black tracking-tight leading-[0.95] sm:leading-[0.9] text-white m-0",
                   "transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
                   isTransitioning
                     ? "translate-y-4 opacity-0"
