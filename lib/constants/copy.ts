@@ -471,7 +471,7 @@ const COPY = {
             "Master suite with private bathroom",
             "Hurricane impact windows and doors",
             "2-car garage",
-            "Outdoor living space"
+            "Lanai opening to the backyard"
           ],
           "specifications": {
             "bedrooms": "3-4 Bedrooms",
@@ -506,7 +506,7 @@ const COPY = {
         "duplex": {
           "name": "Duplex",
           "description": "Perfect investment opportunity - live in one unit, rent the other",
-          "fullDescription": "Discover the Duplex model, a stunning property featuring two independent units, perfect for living or renting. Each unit includes 3 bedrooms, 2 bathrooms, and a dedicated garage. With a total of 2,898 sq. ft., 6 bedrooms, and 4 bathrooms, this duplex offers exceptional flexibility and profitability. Each unit features 1,150 sq. ft. of living area with modern design, bright open spaces, and high-end finishes. This duplex is an ideal investment that combines comfort, style, and profitability.",
+          "fullDescription": "Discover the Duplex model, a stunning property featuring two independent units, perfect for living or renting. Each unit includes 2 bedrooms, 2 bathrooms, a den that works as a home office or guest room, and a dedicated garage. With a total of 2,898 sq. ft., 4 bedrooms, 2 dens, and 4 bathrooms, this duplex offers exceptional flexibility and profitability. Each unit features 1,150 sq. ft. of living area with modern design, bright open spaces, and high-end finishes. This duplex is an ideal investment that combines comfort, style, and profitability.",
           "features": [
             "Two independent units",
             "Perfect for living and renting",
@@ -515,10 +515,11 @@ const COPY = {
             "Bright open spaces",
             "High-end finishes",
             "2-car garage total",
+            "Lanai opening to the backyard in each unit",
             "Rental income potential: $2,000 per unit"
           ],
           "specifications": {
-            "bedrooms": "6 Bedrooms (3 per unit)",
+            "bedrooms": "4 Bedrooms + 2 Dens (2 bedrooms and 1 den per unit)",
             "bathrooms": "4 Bathrooms (2 per unit)",
             "squareFeet": "2,898 sq ft",
             "garage": "2-Car Garage",
@@ -534,7 +535,7 @@ const COPY = {
         "aurora": "Meet the Aurora where exceptional value meets thoughtful design. With 2,277 square feet, 4 bedrooms, and 3 full bathrooms, this spacious model is one of the most affordable ways to step into a four-bedroom home without sacrificing quality. Enjoy a private master suite with its own bathroom, a guest bedroom with a dedicated bath, and two additional bedrooms served by a stylish guest bath. The open concept layout, high ceilings, and modern kitchen with custom cabinets and quartz countertops create a bright and welcoming space. The Aurora delivers premium living at a price that makes sense.",
         "langdon": "Introducing the Langdon where smart design meets attainable luxury. This 1,900 sq. ft. home offers 3 bedrooms, 2 bathrooms, and a 2-car garage on a generous quarter-acre lot. Built with hurricane-impact protection and modern, energy-efficient features, it's engineered for both comfort and security. The Langdon's open layout, elegant finishes, and abundant natural light elevate everyday living. It's the ideal choice for buyers seeking a new construction home that delivers style and durability without the premium price tag.",
         "emelia": "Discover why the Emelia continues to be our most popular model. Offering 2,060 square feet of thoughtfully designed space, this 3-bed, 2-bath home features a desirable closed-concept layout that creates distinct, cozy living areas. Natural light, high ceilings, and premium craftsmanship enhance every corner, while hurricane-impact materials provide long-lasting security. From custom cabinetry to modern finishes, the Emelia delivers the perfect blend of warmth, style, and quality making it a top choice for families designing their forever home.",
-        "duplex": "The Duplex model offers exceptional flexibility and profitability. Comprised of two independent units, each with 3 bedrooms, 2 bathrooms, and a dedicated garage, this 2,898 sq. ft. property is perfect for families, investors, or those seeking rental income. Each unit features 1,150 sq. ft. of living area with modern finishes and thoughtful design. The modern floor plan features bright open spaces, upgraded finishes, and thoughtful design throughout. Buy the entire duplex or choose to rent one or both units. With comfort, durability, and strong earning potential, this model is a compelling choice for smart buyers."
+        "duplex": "The Duplex model offers exceptional flexibility and profitability. Comprised of two independent units, each with 2 bedrooms, 2 bathrooms, a den that works as a home office or guest room, and a dedicated garage, this 2,898 sq. ft. property is perfect for families, investors, or those seeking rental income. Each unit features 1,150 sq. ft. of living area with modern finishes and thoughtful design. The modern floor plan features bright open spaces, upgraded finishes, and thoughtful design throughout. Buy the entire duplex or choose to rent one or both units. With comfort, durability, and strong earning potential, this model is a compelling choice for smart buyers."
       },
       "modelPage": {
         "startingPrice": "Starting Price",
