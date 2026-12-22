@@ -15,9 +15,9 @@ import { ModelData } from "@/types/model";
 import { cn } from "@/lib/utils";
 import { SEO_CONFIG } from "@/config/seo";
 import { getCopy } from "@/lib/constants/copy";
-import { MODEL_FLOORPLANS, getModelInteriorImages, getModelExteriorImages, getModelAmoImages, getModelSheet } from "@/lib/models/model-images";
+import { getModelInteriorImages, getModelExteriorImages, getModelAmoImages, getModelPlan2D, getModelSheet } from "@/lib/models/model-images";
 import { AnimatedSection } from "@/components/ui/animated-section";
-import { FloorplanMeasures } from "./floorplan-measures";
+import { ModelFloorplanViewer } from "./model-floorplan-viewer";
 import { ModelPlanSheet } from "./model-plan-sheet";
 
 const FURNISHED_EN = {
@@ -37,10 +37,9 @@ export const ModelPageContent = ({ modelData }: ModelPageContentProps) => {
   const [activeTab, setActiveTab] = useState(() =>
     getModelAmoImages(modelData.key).length > 0 ? "furnished" : "inside"
   );
-  const [isFloorplanExpanded, setIsFloorplanExpanded] = useState(false);
   const [galleryImages, setGalleryImages] = useState<string[]>([]);
 
-  const { name, sqft, bedrooms, bathrooms, garage, price, rtoPrice, description, youtubeUrl, images, sections } = modelData;
+  const { name, sqft, bedrooms, dens, bathrooms, garage, price, rtoPrice, description, youtubeUrl, images, sections } = modelData;
   
   // Get translated model name if available
   const modelName = getCopy(`homeModels.models.${modelData.key}.name`) || name;
@@ -305,6 +304,7 @@ export const ModelPageContent = ({ modelData }: ModelPageContentProps) => {
                       <p className="text-2xl sm:text-3xl md:text-4xl font-black text-foreground leading-tight mb-1">{bedrooms}</p>
                       <p className="text-xs sm:text-sm text-muted-foreground font-medium uppercase tracking-wide" suppressHydrationWarning>
                         {getCopy("homeModels.modelPage.bedrooms")}
+                        {dens && ` + ${dens} dens`}
                       </p>
                     </div>
                   </div>
@@ -557,154 +557,13 @@ export const ModelPageContent = ({ modelData }: ModelPageContentProps) => {
                   <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2 sm:mb-3" suppressHydrationWarning>{getCopy("homeModels.modelPage.sections.floorplan")}</h3>
                   <p className="text-sm sm:text-base md:text-lg text-muted-foreground mb-6 sm:mb-8" suppressHydrationWarning>{getCopy("homeModels.modelPage.sectionDescriptions.floorplan")}</p>
                 </div>
-                {(() => {
-                  // Prioridad: 1) Imagen del JSON, 2) Plano optimizado del mapeo, 3) Mensaje de "próximamente"
-                  const floorplanImage = planSheet?.src || sections.floorplan.image || MODEL_FLOORPLANS[modelData.key.toLowerCase()];
-                  
-                  if (floorplanImage) {
-                    return (
-                      <>
-                        <Card className="border-2 border-border shadow-xl overflow-hidden">
-                          <CardContent className="p-2 sm:p-3 md:p-4 lg:p-6">
-                            <div className="relative w-full bg-background rounded-lg overflow-hidden">
-                              {/* Mobile optimized container - no horizontal scroll */}
-                              <div className={planSheet ? "relative w-full" : "relative w-full max-h-[60vh] sm:max-h-[70vh] md:max-h-none"}>
-                                <div
-                                  className={planSheet ? "relative w-full" : "relative w-full aspect-[4/3] sm:aspect-[3/2] lg:aspect-[4/3] min-h-[250px] sm:min-h-[300px] md:min-h-[400px] lg:min-h-[500px]"}
-                                  style={planSheet ? { aspectRatio: `${planSheet.width} / ${planSheet.height}` } : undefined}
-                                >
-                                  <Image
-                                    src={floorplanImage}
-                                    alt={planSheet ? `${modelName} front elevation and furnished 3D floor plan` : `${modelName} Floorplan - ${getCopy("homeModels.modelPage.sections.floorplan")}`}
-                                    fill
-                                    className="object-contain p-2 sm:p-3 md:p-4 lg:p-6 xl:p-8"
-                                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 80vw"
-                                    loading="lazy"
-                                  />
-                                  
-                                  {/* Floorplan Measures Component - Desktop: absolute, Mobile: hidden (shown below) */}
-                                  {sections.floorplan.measures && !planSheet && (
-                                    <div className="hidden md:block">
-                                      <FloorplanMeasures
-                                        livingArea={sections.floorplan.measures.livingArea}
-                                        entry={sections.floorplan.measures.entry}
-                                        garage={sections.floorplan.measures.garage}
-                                        garageLabel={garage}
-                                        lanai={sections.floorplan.measures.lanai}
-                                        totalArea={sections.floorplan.measures.totalArea}
-                                      />
-                                    </div>
-                                  )}
-                                </div>
-                              </div>
-                              
-                              {/* Floorplan Measures Component - Mobile: shown below floorplan */}
-                              {sections.floorplan.measures && (
-                                <div className={planSheet ? "mt-4" : "md:hidden mt-4"}>
-                                  <FloorplanMeasures
-                                    livingArea={sections.floorplan.measures.livingArea}
-                                    entry={sections.floorplan.measures.entry}
-                                    garage={sections.floorplan.measures.garage}
-                                    garageLabel={garage}
-                                    lanai={sections.floorplan.measures.lanai}
-                                    totalArea={sections.floorplan.measures.totalArea}
-                                    className="relative bottom-0 right-0 w-full"
-                                  />
-                                </div>
-                              )}
-                              
-                              {/* Expand button for mobile */}
-                              <div className="md:hidden mt-3 flex items-center justify-center gap-2">
-                                <button
-                                  onClick={() => setIsFloorplanExpanded(true)}
-                                  className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-semibold hover:bg-primary/90 transition-colors"
-                                  type="button"
-                                >
-                                  <Maximize2 className="w-4 h-4" />
-                                  <span suppressHydrationWarning>{getCopy("homeModels.modelPage.expandFloorplan") || "Ver plano completo"}</span>
-                                </button>
-                              </div>
-                              {/* Helper text for desktop */}
-                              <div className="hidden md:block mt-3 text-center">
-                                <p className="text-xs text-muted-foreground" suppressHydrationWarning>
-                                  {getCopy("homeModels.modelPage.floorplanZoomHint") || "Haz clic en la imagen para ampliar"}
-                                </p>
-                              </div>
-                            </div>
-                          </CardContent>
-                        </Card>
-
-                        {/* Expanded Floorplan Modal for Mobile */}
-                        {isFloorplanExpanded && (
-                          <div
-                            className="fixed inset-0 z-[110] flex flex-col items-center justify-center p-0 bg-background/95 backdrop-blur-sm md:hidden"
-                            onClick={() => setIsFloorplanExpanded(false)}
-                          >
-                            <div
-                              className="bg-card rounded-t-2xl max-w-full w-full h-full flex flex-col overflow-hidden shadow-2xl border-2 border-border relative"
-                              onClick={(e) => e.stopPropagation()}
-                            >
-                              {/* Close Button - Above navbar */}
-                              <button
-                                onClick={() => setIsFloorplanExpanded(false)}
-                                className="absolute top-4 right-4 z-[120] bg-background/95 backdrop-blur-md p-2.5 rounded-full hover:bg-background transition-colors border-2 border-border shadow-lg"
-                                aria-label="Close"
-                                type="button"
-                              >
-                                <X className="w-5 h-5 text-foreground" />
-                              </button>
-
-                              {/* Expanded Image Container */}
-                              <div className="relative flex-1 w-full overflow-auto bg-background pt-20 pb-24">
-                                <div className="relative w-full min-h-full p-4 flex items-center justify-center">
-                                  <Image
-                                    src={floorplanImage}
-                                    alt={planSheet ? `${modelName} front elevation and furnished 3D floor plan, enlarged` : `${modelName} Floorplan - ${getCopy("homeModels.modelPage.sections.floorplan")} - Expanded`}
-                                    width={planSheet?.width ?? 1200}
-                                    height={planSheet?.height ?? 900}
-                                    className="object-contain w-full h-auto max-w-full"
-                                  />
-                                </div>
-                              </div>
-
-                              {/* Floorplan Measures Component - Fixed at bottom (subido para evitar chat) */}
-                              {sections.floorplan.measures && (
-                                <div className="absolute bottom-20 left-0 right-0 z-[115] p-3 bg-background/95 backdrop-blur-md border-t-2 border-border rounded-t-xl">
-                                  <FloorplanMeasures
-                                    livingArea={sections.floorplan.measures.livingArea}
-                                    entry={sections.floorplan.measures.entry}
-                                    garage={sections.floorplan.measures.garage}
-                                    garageLabel={garage}
-                                    lanai={sections.floorplan.measures.lanai}
-                                    totalArea={sections.floorplan.measures.totalArea}
-                                    className="relative bottom-0 right-0 w-full"
-                                  />
-                                </div>
-                              )}
-
-                              {/* Helper text */}
-                              {!sections.floorplan.measures && (
-                                <div className="absolute bottom-4 left-4 right-4 text-center z-[115]">
-                                  <p className="text-xs text-muted-foreground bg-background/80 backdrop-blur-sm px-3 py-2 rounded-lg inline-block" suppressHydrationWarning>
-                                    {getCopy("homeModels.modelPage.floorplanScrollHint") || "Desliza para ver el plano completo"}
-                                  </p>
-                                </div>
-                              )}
-                            </div>
-                          </div>
-                        )}
-                      </>
-                    );
-                  }
-                  
-                  return (
-                    <Card>
-                      <CardContent className="pt-6 p-4 sm:p-6">
-                        <p className="text-center text-sm sm:text-base text-muted-foreground" suppressHydrationWarning>{getCopy("homeModels.modelPage.floorplanComingSoon")}</p>
-                      </CardContent>
-                    </Card>
-                  );
-                })()}
+                <ModelFloorplanViewer
+                  name={modelName}
+                  plan2d={getModelPlan2D(modelData.key)}
+                  sheet={planSheet}
+                  measures={sections.floorplan.measures}
+                  garageLabel={garage}
+                />
               </TabsContent>
             )}
 

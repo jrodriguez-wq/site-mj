@@ -71,7 +71,7 @@ Documento en formato ficha para ver claramente cada dato: modelo, habitaciones, 
 - Caracteristicas clave: Modelo mas grande y lujoso, orientado a amplitud y presencia.
 
 ### Modelo: Duplex
-- Habitaciones: 6 totales (3 por unidad)
+- Habitaciones: 4 totales (2 por unidad) + 2 den (1 por unidad, sirve de oficina o habitacion)
 - Banos: 4 totales (2 por unidad)
 - Garaje: 2 carros
 - Tamano: 2,898 sqft totales

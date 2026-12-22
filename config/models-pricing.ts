@@ -78,7 +78,7 @@ export const MODELS_PRICING: ModelPricing[] = [
     key: "duplex",
     name: "Duplex",
     sqft: "2,898",
-    bedrooms: "6 (3 por unidad)",
+    bedrooms: "4 + 2 den (2 habitaciones y 1 den por unidad)",
     bathrooms: "4",
     garage: "2",
     labelle: undefined,

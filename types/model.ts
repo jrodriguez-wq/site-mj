@@ -3,6 +3,8 @@ export interface ModelData {
   name: string;
   sqft: string;
   bedrooms: string;
+  /** Dens que no se cuentan como habitación (ej. duplex: uno por unidad) */
+  dens?: string;
   bathrooms: string;
   garage: string;
   price: string;

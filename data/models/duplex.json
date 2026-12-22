@@ -2,12 +2,13 @@
   "key": "duplex",
   "name": "DUPLEX",
   "sqft": "2,898",
-  "bedrooms": "6",
+  "bedrooms": "4",
+  "dens": "2",
   "bathrooms": "4",
   "garage": "2-Car Garage",
   "price": "$510,000",
   "rtoAvailable": false,
-  "description": "The Duplex model offers exceptional flexibility and profitability. Comprised of two independent units, each with 3 bedrooms, 2 bathrooms, and a dedicated garage, this 2,898 sq. ft. property is perfect for families, investors, or those seeking rental income. Each unit features 1,150 sq. ft. of living area with modern finishes and thoughtful design. The modern floor plan features bright open spaces, upgraded finishes, and thoughtful design throughout. Buy the entire duplex or choose to rent one or both units. With comfort, durability, and strong earning potential, this model is a compelling choice for smart buyers.",
+  "description": "The Duplex model offers exceptional flexibility and profitability. Comprised of two independent units, each with 2 bedrooms, 2 bathrooms, a den that works as a home office or guest room, and a dedicated garage, this 2,898 sq. ft. property is perfect for families, investors, or those seeking rental income. Each unit features 1,150 sq. ft. of living area with modern finishes and thoughtful design. The modern floor plan features bright open spaces, upgraded finishes, and thoughtful design throughout. Buy the entire duplex or choose to rent one or both units. With comfort, durability, and strong earning potential, this model is a compelling choice for smart buyers.",
   "youtubeUrl": "https://www.youtube.com/watch?v=BF0EjRWyIGY",
   "imagesFolder": "duplex",
   "sections": {
@@ -105,10 +106,11 @@
         "other": {
           "title": "Other Features",
           "items": [
-            "Two independent units (6 bedrooms, 4 bathrooms total)",
+            "Two independent units (4 bedrooms, 2 dens, 4 bathrooms total)",
             "Perfect for living and renting",
             "Investment opportunity",
-            "Each unit: 3 bedrooms, 2 bathrooms",
+            "Each unit: 2 bedrooms, 1 den, 2 bathrooms",
+            "Lanai opening to the backyard in each unit",
             "Modern design",
             "Bright open spaces",
             "High-end finishes"

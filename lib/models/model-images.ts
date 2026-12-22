@@ -286,25 +286,27 @@ export const getModelSheet = (modelKey: string): ModelSheet | null => {
   return MODEL_SHEETS[modelKey.toLowerCase()] ?? null;
 };
 
+/** Plano arquitectónico 2D original del modelo. */
+export const MODEL_PLANS_2D: Record<string, ModelSheet> = {
+  aurora: { src: "/models/plans/aurora.webp", width: 1676, height: 2400 },
+  delanie: { src: "/models/plans/delanie.webp", width: 1594, height: 2400 },
+  duplex: { src: "/models/plans/duplex.webp", width: 2366, height: 2400 },
+  emelia: { src: "/models/plans/emelia.webp", width: 1867, height: 2400 },
+  langdon: { src: "/models/plans/langdon.webp", width: 2248, height: 2400 },
+  louisiana: { src: "/models/plans/louisiana.webp", width: 2400, height: 2124 },
+  viana: { src: "/models/plans/viana.webp", width: 2346, height: 2400 },
+};
+
+export const getModelPlan2D = (modelKey: string): ModelSheet | null => {
+  return MODEL_PLANS_2D[modelKey.toLowerCase()] ?? null;
+};
+
 /**
  * Obtiene la ruta del plano optimizado para un modelo
  */
 export const getModelFloorplan = (modelKey: string): string | null => {
   const floorplanPath = `/modelos-optimized/planos/${modelKey.toLowerCase()}-floorplan.webp`;
   return getCloudinaryImageUrl(floorplanPath);
-};
-
-/**
- * Mapeo de modelos a sus planos
- */
-export const MODEL_FLOORPLANS: Record<string, string> = {
-  aurora: getCloudinaryImageUrl("/modelos-optimized/planos/aurora-floorplan.webp"),
-  viana: getCloudinaryImageUrl("/modelos-optimized/planos/viana-floorplan.webp"),
-  louisiana: getCloudinaryImageUrl("/modelos-optimized/planos/louisiana-floorplan.webp"),
-  langdon: getCloudinaryImageUrl("/modelos-optimized/planos/langdon-floorplan.webp"),
-  emelia: getCloudinaryImageUrl("/modelos-optimized/planos/emelia-floorplan.webp"),
-  duplex: getCloudinaryImageUrl("/modelos-optimized/planos/duplex-floorplan.webp"),
-  delanie: getCloudinaryImageUrl("/modelos-optimized/planos/delanie-floorplan.webp"),
 };
 
 // Imágenes amobladas para cada modelo
