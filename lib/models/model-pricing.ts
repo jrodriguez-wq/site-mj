@@ -107,6 +107,10 @@ export const getModelPricing = (
   return MODEL_PRICING[community]?.[modelKey] || null;
 };
 
+/** Comunidades donde se vende un modelo */
+export const getCommunitiesForModel = (modelKey: string): Community[] =>
+  (Object.keys(MODEL_PRICING) as Community[]).filter((community) => MODEL_PRICING[community][modelKey]);
+
 /**
  * Obtiene todos los modelos disponibles para una ciudad
  */

@@ -44,13 +44,13 @@ export const HomeModels = () => {
           </p>
         </AnimatedSection>
 
-        <div className="grid gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:-mx-5 sm:px-5 md:mx-0 md:grid md:overflow-visible md:px-0 md:pb-0 md:gap-8 md:grid-cols-2 lg:grid-cols-3">
           {modelsData.map((model, index) => {
             const sheet = getModelSheet(model.key);
             const mainImage = sheet?.src ?? getModelMainImage(model.key);
 
             return (
-              <AnimatedCard key={model.key} index={index}>
+              <AnimatedCard key={model.key} index={index} className="w-[85%] shrink-0 snap-center md:w-auto">
                 <div
                   className={cn(
                     "relative overflow-hidden border border-border/60 rounded-xl bg-card shadow-sm flex flex-col h-full"
@@ -65,9 +65,7 @@ export const HomeModels = () => {
                     alt={sheet ? `${model.name} front elevation and furnished 3D floor plan` : `${model.name} model home in Florida - New construction home by M.J. Newell Homes`}
                     fill
                     className={sheet ? "object-contain" : "object-cover"}
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    priority={false}
-                    loading={sheet ? "eager" : "lazy"}
+                    sizes="(max-width: 767px) 85vw, (max-width: 1023px) 50vw, 33vw"
                   />
                   {!sheet && (
                     <>

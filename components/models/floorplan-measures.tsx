@@ -9,6 +9,8 @@ interface FloorplanMeasuresProps {
   garageLabel?: string; // Ejemplo: "3 Car Garage" (para el label)
   lanai?: string; // Ejemplo: "159 SQ. FT."
   totalArea: string; // Ejemplo: "3,277 SQ. FT."
+  /** Total de cada unidad; si viene, las medidas de arriba son por unidad (duplex) */
+  unitTotal?: string;
   className?: string;
 }
 
@@ -19,6 +21,7 @@ export const FloorplanMeasures = ({
   garageLabel,
   lanai,
   totalArea,
+  unitTotal,
   className,
 }: FloorplanMeasuresProps) => {
   // Construir la lista de medidas (solo mostrar las que tienen valor)
@@ -27,6 +30,7 @@ export const FloorplanMeasures = ({
     entry && { label: "Entry", value: entry },
     garage && garageLabel && { label: garageLabel, value: garage },
     lanai && { label: "Lanai", value: lanai },
+    unitTotal && { label: "Total per unit", value: unitTotal },
   ].filter(Boolean) as Array<{ label: string; value: string }>;
 
   const isRelative = className?.includes("relative");
@@ -50,7 +54,7 @@ export const FloorplanMeasures = ({
       {/* Header */}
       <div className="bg-primary text-primary-foreground px-4 py-2.5 sm:py-3 border-b border-primary/20">
         <h3 className="text-xs sm:text-sm font-bold text-center uppercase tracking-wide">
-          Area Tabulation
+          {unitTotal ? "Area per unit" : "Area Tabulation"}
         </h3>
       </div>
 
@@ -78,7 +82,7 @@ export const FloorplanMeasures = ({
         <div className="px-3 sm:px-4 py-2.5 sm:py-3 bg-muted/60 border-t-2 border-primary/40">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs sm:text-sm font-bold text-foreground">
-              TOTAL AREA:
+              {unitTotal ? "TOTAL, BOTH UNITS:" : "TOTAL AREA:"}
             </span>
             <span className="text-xs sm:text-sm md:text-base font-black text-primary whitespace-nowrap">
               {totalArea}

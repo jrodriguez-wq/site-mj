@@ -5,15 +5,15 @@ export const CONTACT_INFO = {
   email: "customercare@mjnewellhomes.com",
   /** Use for visible link text — reduces plain-text email harvesting; `mailto:` still works. */
   emailLinkLabel: "Email customer care",
-  phone: "(239) 268-6644",
-  phoneExtension: "500",
-  phoneDisplay: "(239) 268-6644 ext. 500",
+  /** Main line: routes callers to sales, the call center, warranty, etc. */
+  phone: "(239) 323-9797",
+  phoneDisplay: "(239) 323-9797",
+  phoneTelHref: "tel:+12393239797",
+  phoneFormatted: "+12393239797",
+  /** Direct line of the warranty team, shown only on the warranty page. */
+  warrantyPhoneDisplay: "(239) 268-6644 ext. 500",
   /** `tel:` links use a DTMF pause (,) before the extension so mobile dialers submit it automatically. */
-  phoneTelHref: "tel:+12392686644,,500",
-  phoneFormatted: "+12392686644",
-  /** Secondary / escalation line — kept as the prior main number for warranty escalation. */
-  phoneSecondary: "(239) 323-9797",
-  phoneSecondaryLabel: "Warranty Escalation Line",
+  warrantyPhoneTelHref: "tel:+12392686644,,500",
   address: {
     streetAddress: "LaBelle, FL",
     addressLocality: "LaBelle",

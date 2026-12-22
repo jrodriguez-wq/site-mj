@@ -1,6 +1,6 @@
 import { ModelData, Community } from "@/types/model";
 import { getModelImages } from "./model-images";
-import { getModelPricing } from "./model-pricing";
+import { getCommunitiesForModel, getModelPricing } from "./model-pricing";
 
 /**
  * Carga los datos de un modelo desde su archivo JSON
@@ -21,6 +21,7 @@ export const getModelData = async (
       if (pricing) {
         return {
           ...baseData,
+          communities: [community],
           price: pricing.price,
           rtoPrice: pricing.rtoPrice,
           sqft: pricing.sqft,
@@ -31,7 +32,12 @@ export const getModelData = async (
       }
     }
 
-    return baseData;
+    // Sin ciudad elegida: el JSON trae el precio más bajo; la cuota es la de esa misma ciudad
+    const communities = getCommunitiesForModel(modelKey);
+    const base = communities
+      .map((key) => getModelPricing(modelKey, key))
+      .find((pricing) => pricing?.price === baseData.price);
+    return { ...baseData, communities, rtoPrice: base?.rtoPrice };
   } catch (error) {
     console.error(`Error loading model data for ${modelKey}:`, error);
     return null;

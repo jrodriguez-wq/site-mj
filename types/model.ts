@@ -9,6 +9,8 @@ export interface ModelData {
   garage: string;
   price: string;
   rtoPrice?: string; // Precio de RTO (Rent to Own) mensual
+  /** Comunidades donde se vende (o solo la elegida); se calcula desde MODEL_PRICING */
+  communities?: Community[];
   /** Si false, el modelo no tiene programa RTO; solo compra o averiguar por renta (ej. duplex) */
   rtoAvailable?: boolean;
   description: string;
@@ -37,6 +39,8 @@ export interface ModelData {
         garage?: string; // Ejemplo: "689 SQ. FT."
         lanai?: string; // Ejemplo: "159 SQ. FT."
         totalArea: string; // Ejemplo: "3,277 SQ. FT."
+        /** Duplex: áreas de cada unidad (son iguales) */
+        unit1?: { livingArea: string; entry: string; garage: string; total: string };
       };
     };
     standardFeatures?: {

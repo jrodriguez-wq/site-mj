@@ -14,7 +14,7 @@ export const MODEL_MAIN_IMAGES: Record<string, string> = {
   aurora: getCloudinaryImageUrl("/img/hero/aurora.webp"),
   langdon: getCloudinaryImageUrl("/img/hero/1w5a1505-e5.webp"),
   emelia: getCloudinaryImageUrl("/img/hero/1w5a0754-e4.webp"),
-  duplex: getCloudinaryImageUrl("/modelos-optimized/duplex/interior/duplex-interior-01.webp"),
+  duplex: getCloudinaryImageUrl("/modelos-optimized/duplex/exterior/duplex-exterior-01.webp"),
 };
 
 // Imágenes de interior para cada modelo
@@ -312,25 +312,25 @@ export const getModelFloorplan = (modelKey: string): string | null => {
 // Imágenes amobladas para cada modelo
 export const MODEL_AMO_IMAGES: Record<string, string[]> = {
   louisiana: [
-    getCloudinaryImageUrl(`/modelos-optimized/louisiana/amo/louisiana-amo-01.webp`),
-    getCloudinaryImageUrl(`/modelos-optimized/louisiana/amo/louisiana-amo-02.webp`),
     getCloudinaryImageUrl(`/modelos-optimized/louisiana/amo/louisiana-amo-03.webp`),
-    getCloudinaryImageUrl(`/modelos-optimized/louisiana/amo/louisiana-amo-04.webp`),
     getCloudinaryImageUrl(`/modelos-optimized/louisiana/amo/louisiana-amo-05.webp`),
+    getCloudinaryImageUrl(`/modelos-optimized/louisiana/amo/louisiana-amo-01.webp`),
+    getCloudinaryImageUrl(`/modelos-optimized/louisiana/amo/louisiana-amo-04.webp`),
+    getCloudinaryImageUrl(`/modelos-optimized/louisiana/amo/louisiana-amo-02.webp`),
   ],
   viana: [
-    getCloudinaryImageUrl(`/modelos-optimized/viana/amo/viana-amo-01.webp`),
-    getCloudinaryImageUrl(`/modelos-optimized/viana/amo/viana-amo-02.webp`),
+    getCloudinaryImageUrl(`/modelos-optimized/viana/amo/viana-amo-06.webp`),
+    getCloudinaryImageUrl(`/modelos-optimized/viana/amo/viana-amo-05.webp`),
+    getCloudinaryImageUrl(`/modelos-optimized/viana/amo/viana-amo-07.webp`),
     getCloudinaryImageUrl(`/modelos-optimized/viana/amo/viana-amo-03.webp`),
     getCloudinaryImageUrl(`/modelos-optimized/viana/amo/viana-amo-04.webp`),
-    getCloudinaryImageUrl(`/modelos-optimized/viana/amo/viana-amo-05.webp`),
-    getCloudinaryImageUrl(`/modelos-optimized/viana/amo/viana-amo-06.webp`),
-    getCloudinaryImageUrl(`/modelos-optimized/viana/amo/viana-amo-07.webp`),
+    getCloudinaryImageUrl(`/modelos-optimized/viana/amo/viana-amo-01.webp`),
+    getCloudinaryImageUrl(`/modelos-optimized/viana/amo/viana-amo-02.webp`),
   ],
   delanie: [
     getCloudinaryImageUrl(`/modelos-optimized/delanie/amo/delanie-amo-01.webp`),
-    getCloudinaryImageUrl(`/modelos-optimized/delanie/amo/delanie-amo-02.webp`),
     getCloudinaryImageUrl(`/modelos-optimized/delanie/amo/delanie-amo-03.webp`),
+    getCloudinaryImageUrl(`/modelos-optimized/delanie/amo/delanie-amo-02.webp`),
     getCloudinaryImageUrl(`/modelos-optimized/delanie/amo/delanie-amo-04.webp`),
   ],
   aurora: [
@@ -340,21 +340,21 @@ export const MODEL_AMO_IMAGES: Record<string, string[]> = {
   ],
   langdon: [
     getCloudinaryImageUrl(`/modelos-optimized/langdon/amo/langdon-amo-01.webp`),
-    getCloudinaryImageUrl(`/modelos-optimized/langdon/amo/langdon-amo-02.webp`),
     getCloudinaryImageUrl(`/modelos-optimized/langdon/amo/langdon-amo-03.webp`),
     getCloudinaryImageUrl(`/modelos-optimized/langdon/amo/langdon-amo-04.webp`),
+    getCloudinaryImageUrl(`/modelos-optimized/langdon/amo/langdon-amo-02.webp`),
   ],
   emelia: [
     getCloudinaryImageUrl(`/modelos-optimized/emelia/amo/emelia-amo-01.webp`),
-    getCloudinaryImageUrl(`/modelos-optimized/emelia/amo/emelia-amo-02.webp`),
     getCloudinaryImageUrl(`/modelos-optimized/emelia/amo/emelia-amo-03.webp`),
+    getCloudinaryImageUrl(`/modelos-optimized/emelia/amo/emelia-amo-06.webp`),
     getCloudinaryImageUrl(`/modelos-optimized/emelia/amo/emelia-amo-04.webp`),
     getCloudinaryImageUrl(`/modelos-optimized/emelia/amo/emelia-amo-05.webp`),
-    getCloudinaryImageUrl(`/modelos-optimized/emelia/amo/emelia-amo-06.webp`),
+    getCloudinaryImageUrl(`/modelos-optimized/emelia/amo/emelia-amo-02.webp`),
   ],
   duplex: [
-    getCloudinaryImageUrl(`/modelos-optimized/duplex/amo/duplex-amo-01.webp`),
     getCloudinaryImageUrl(`/modelos-optimized/duplex/amo/duplex-amo-02.webp`),
+    getCloudinaryImageUrl(`/modelos-optimized/duplex/amo/duplex-amo-01.webp`),
     getCloudinaryImageUrl(`/modelos-optimized/duplex/amo/duplex-amo-03.webp`),
   ],
 };

@@ -143,11 +143,20 @@ export const HubSpotForm = ({
       }
     }
 
-    // Cargar el script
-    loadHubSpotScript()
+    // El script pesa ~200 KB: se carga cuando el formulario está por entrar en pantalla
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        observer.disconnect()
+        loadHubSpotScript()
+      },
+      { rootMargin: "1000px 0px" }
+    )
+    observer.observe(container)
 
     // Cleanup
     return () => {
+      observer.disconnect()
       // Limpiar el formulario cuando cambien las dependencias
       if (container) {
         container.innerHTML = ""

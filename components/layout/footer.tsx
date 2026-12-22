@@ -93,15 +93,6 @@ export const Footer = () => {
                     >
                       {CONTACT_INFO.phoneDisplay}
                     </a>
-                    {CONTACT_INFO.phoneSecondary && (
-                      <a
-                        href={`tel:${CONTACT_INFO.phoneSecondary.replace(/\s/g, "")}`}
-                        className="text-sm text-background/70 hover:text-primary transition-colors block"
-                        title={CONTACT_INFO.phoneSecondaryLabel}
-                      >
-                        {CONTACT_INFO.phoneSecondary} <span className="text-background/50">({CONTACT_INFO.phoneSecondaryLabel})</span>
-                      </a>
-                    )}
                   </div>
                 </div>
               </div>

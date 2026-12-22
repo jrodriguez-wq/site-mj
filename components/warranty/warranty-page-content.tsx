@@ -323,8 +323,8 @@ export const WarrantyPageContent = () => {
                   </p>
                   <p className="text-sm text-muted-foreground mt-1" suppressHydrationWarning>
                     Contact our warranty team at{" "}
-                    <a href={CONTACT_INFO.phoneTelHref} className="text-primary hover:underline font-medium">
-                      {CONTACT_INFO.phoneDisplay}
+                    <a href={CONTACT_INFO.warrantyPhoneTelHref} className="text-primary hover:underline font-medium">
+                      {CONTACT_INFO.warrantyPhoneDisplay}
                     </a>{" "}
                     or{" "}
                     <a href={`mailto:${CONTACT_INFO.email}`} className="text-primary hover:underline font-medium">
@@ -347,14 +347,14 @@ export const WarrantyPageContent = () => {
                   </p>
                   <p className="text-sm text-muted-foreground mt-1" suppressHydrationWarning>
                     If your original point of contact hasn&apos;t scheduled or resolved your request, call our
-                    escalation line directly:{" "}
+                    main line:{" "}
                     <a
-                      href={`tel:${CONTACT_INFO.phoneSecondary.replace(/\s/g, "")}`}
+                      href={CONTACT_INFO.phoneTelHref}
                       className="text-primary hover:underline font-medium"
                     >
-                      {CONTACT_INFO.phoneSecondary}
+                      {CONTACT_INFO.phoneDisplay}
                     </a>{" "}
-                    ({CONTACT_INFO.phoneSecondaryLabel}). This line is reviewed directly by warranty management.
+                    and ask for warranty management.
                   </p>
                 </div>
               </div>

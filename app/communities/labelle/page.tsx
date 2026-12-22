@@ -184,7 +184,7 @@ export default function LaBellePage() {
           activitiesTitle="Things to do in LaBelle"
           activities={labelleActivities}
           features={[
-            { icon: "Square", label: "Acre+ lots available" },
+            { icon: "Square", label: "Quarter-acre lots" },
             { icon: "Home", label: "No HOA" },
             { icon: "Car", label: "Family-friendly" },
           ]}

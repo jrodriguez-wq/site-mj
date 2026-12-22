@@ -11,7 +11,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { YouTubeVideo } from "@/components/ui/youtube-video";
 import { HubSpotForm } from "@/components/ui/hubspot-form";
 import { PageContent } from "@/components/layout/page-container";
-import { ModelData } from "@/types/model";
+import type { Community, ModelData } from "@/types/model";
 import { cn } from "@/lib/utils";
 import { SEO_CONFIG } from "@/config/seo";
 import { getCopy } from "@/lib/constants/copy";
@@ -24,6 +24,11 @@ const FURNISHED_EN = {
   section: "Furnished",
   description: "See how this model looks when fully furnished",
 } as const;
+
+const COMMUNITY_NAMES: Record<Community, string> = {
+  labelle: "LaBelle",
+  "lehigh-acres": "Lehigh Acres",
+};
 
 interface ModelPageContentProps {
   modelData: ModelData & { images: string[] };
@@ -39,8 +44,10 @@ export const ModelPageContent = ({ modelData }: ModelPageContentProps) => {
   );
   const [galleryImages, setGalleryImages] = useState<string[]>([]);
 
-  const { name, sqft, bedrooms, dens, bathrooms, garage, price, rtoPrice, description, youtubeUrl, images, sections } = modelData;
+  const { name, sqft, bedrooms, dens, bathrooms, garage, price, rtoPrice, communities = [], description, youtubeUrl, images, sections } = modelData;
   
+  const communityNames = communities.map((key) => COMMUNITY_NAMES[key]).join(" & ");
+
   // Get translated model name if available
   const modelName = getCopy(`homeModels.models.${modelData.key}.name`) || name;
   const modelDescription = getCopy(`homeModels.models.${modelData.key}.fullDescription`) || description;
@@ -130,7 +137,8 @@ export const ModelPageContent = ({ modelData }: ModelPageContentProps) => {
     <PageContent size="xl">
       <div className="space-y-8 sm:space-y-10 md:space-y-12">
           {/* Hero Section */}
-          <AnimatedSection delay={0}>
+          {/* Sin animación de entrada: es lo primero que se ve y debe pintarse sin esperar al JS */}
+          <div>
             <div className="relative">
               <div className="relative h-[50vh] sm:h-[55vh] md:h-[60vh] min-h-[400px] sm:min-h-[450px] md:min-h-[500px] rounded-xl sm:rounded-2xl overflow-hidden bg-gradient-to-br from-muted to-muted/50">
             {images.length > 0 ? (
@@ -218,7 +226,7 @@ export const ModelPageContent = ({ modelData }: ModelPageContentProps) => {
                       {modelName}
                     </h1>
                     <p className="text-sm sm:text-base md:text-lg text-white/90 mt-2 font-medium" suppressHydrationWarning>
-                      New home for sale — LaBelle &amp; Lehigh Acres, FL
+                      New home for sale — {communityNames}, FL
                     </p>
                   </div>
                 </div>
@@ -226,10 +234,10 @@ export const ModelPageContent = ({ modelData }: ModelPageContentProps) => {
             </div>
             </div>
             </div>
-          </AnimatedSection>
+          </div>
 
         {/* Model Information Section */}
-        <AnimatedSection delay={0.1}>
+        <div>
           <section className="mt-6 sm:mt-8 md:mt-10 lg:mt-12">
           <div className="grid gap-4 sm:gap-6 lg:grid-cols-3">
             {/* Price Card - Featured */}
@@ -263,6 +271,7 @@ export const ModelPageContent = ({ modelData }: ModelPageContentProps) => {
                       Also available: Rent to Own
                     </p>
                     <p className="text-lg sm:text-xl font-bold text-foreground">
+                      {communities.length > 1 && "From "}
                       {rtoPrice}
                     </p>
                     <p className="text-xs text-muted-foreground mt-1">Flexible path — $0 down to start</p>
@@ -279,7 +288,7 @@ export const ModelPageContent = ({ modelData }: ModelPageContentProps) => {
             {/* Features Grid - Optimized and Centered */}
             <div className="lg:col-span-2 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
               <Card className="group hover:border-primary/50 transition-all duration-200 hover:shadow-lg h-full flex flex-col">
-                <CardContent className="p-4 sm:p-5 md:p-6 flex-1 flex flex-col items-center justify-center min-h-[180px] sm:min-h-[200px] md:min-h-[220px]">
+                <CardContent className="p-4 sm:p-5 md:p-6 flex-1 flex flex-col items-center justify-center min-h-[140px] sm:min-h-[200px] md:min-h-[220px]">
                   <div className="flex flex-col items-center justify-center text-center space-y-3 sm:space-y-4 w-full h-full">
                     <div className="shrink-0 p-3 sm:p-3.5 bg-primary/10 rounded-xl group-hover:bg-primary/20 group-hover:scale-110 transition-all duration-200">
                       <Square className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-primary" />
@@ -295,7 +304,7 @@ export const ModelPageContent = ({ modelData }: ModelPageContentProps) => {
               </Card>
 
               <Card className="group hover:border-primary/50 transition-all duration-200 hover:shadow-lg h-full flex flex-col">
-                <CardContent className="p-4 sm:p-5 md:p-6 flex-1 flex flex-col items-center justify-center min-h-[180px] sm:min-h-[200px] md:min-h-[220px]">
+                <CardContent className="p-4 sm:p-5 md:p-6 flex-1 flex flex-col items-center justify-center min-h-[140px] sm:min-h-[200px] md:min-h-[220px]">
                   <div className="flex flex-col items-center justify-center text-center space-y-3 sm:space-y-4 w-full h-full">
                     <div className="shrink-0 p-3 sm:p-3.5 bg-primary/10 rounded-xl group-hover:bg-primary/20 group-hover:scale-110 transition-all duration-200">
                       <Bed className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-primary" />
@@ -312,7 +321,7 @@ export const ModelPageContent = ({ modelData }: ModelPageContentProps) => {
               </Card>
 
               <Card className="group hover:border-primary/50 transition-all duration-200 hover:shadow-lg h-full flex flex-col">
-                <CardContent className="p-4 sm:p-5 md:p-6 flex-1 flex flex-col items-center justify-center min-h-[180px] sm:min-h-[200px] md:min-h-[220px]">
+                <CardContent className="p-4 sm:p-5 md:p-6 flex-1 flex flex-col items-center justify-center min-h-[140px] sm:min-h-[200px] md:min-h-[220px]">
                   <div className="flex flex-col items-center justify-center text-center space-y-3 sm:space-y-4 w-full h-full">
                     <div className="shrink-0 p-3 sm:p-3.5 bg-primary/10 rounded-xl group-hover:bg-primary/20 group-hover:scale-110 transition-all duration-200">
                       <Bath className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-primary" />
@@ -328,7 +337,7 @@ export const ModelPageContent = ({ modelData }: ModelPageContentProps) => {
               </Card>
 
               <Card className="group hover:border-primary/50 transition-all duration-200 hover:shadow-lg h-full flex flex-col">
-                <CardContent className="p-4 sm:p-5 md:p-6 flex-1 flex flex-col items-center justify-center min-h-[180px] sm:min-h-[200px] md:min-h-[220px]">
+                <CardContent className="p-4 sm:p-5 md:p-6 flex-1 flex flex-col items-center justify-center min-h-[140px] sm:min-h-[200px] md:min-h-[220px]">
                   <div className="flex flex-col items-center justify-center text-center space-y-3 sm:space-y-4 w-full h-full">
                     <div className="shrink-0 p-3 sm:p-3.5 bg-primary/10 rounded-xl group-hover:bg-primary/20 group-hover:scale-110 transition-all duration-200">
                       <Car className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-primary" />
@@ -345,7 +354,7 @@ export const ModelPageContent = ({ modelData }: ModelPageContentProps) => {
             </div>
           </div>
           </section>
-        </AnimatedSection>
+        </div>
 
         {/* Description Section */}
         <AnimatedSection delay={0.15}>
@@ -380,7 +389,7 @@ export const ModelPageContent = ({ modelData }: ModelPageContentProps) => {
                   {sections.inside && (
                     <TabsTrigger 
                       value="inside"
-                      className="px-3 sm:px-4 md:px-6 py-2 sm:py-2.5 md:py-3 text-xs sm:text-sm md:text-base font-semibold rounded-lg transition-all duration-200 data-[state=active]:bg-background data-[state=active]:shadow-md data-[state=active]:text-primary border border-transparent data-[state=active]:border-primary/20 flex-1 sm:flex-none"
+                      className="min-h-11 px-3 sm:px-4 md:px-6 py-2 sm:py-2.5 md:py-3 text-xs sm:text-sm md:text-base font-semibold rounded-lg transition-all duration-200 data-[state=active]:bg-background data-[state=active]:shadow-md data-[state=active]:text-primary border border-transparent data-[state=active]:border-primary/20 flex-1 sm:flex-none"
                       suppressHydrationWarning
                     >
                       {getCopy("homeModels.modelPage.sections.inside")}
@@ -389,7 +398,7 @@ export const ModelPageContent = ({ modelData }: ModelPageContentProps) => {
                   {sections.exterior && (
                     <TabsTrigger 
                       value="exterior"
-                      className="px-3 sm:px-4 md:px-6 py-2 sm:py-2.5 md:py-3 text-xs sm:text-sm md:text-base font-semibold rounded-lg transition-all duration-200 data-[state=active]:bg-background data-[state=active]:shadow-md data-[state=active]:text-primary border border-transparent data-[state=active]:border-primary/20 flex-1 sm:flex-none"
+                      className="min-h-11 px-3 sm:px-4 md:px-6 py-2 sm:py-2.5 md:py-3 text-xs sm:text-sm md:text-base font-semibold rounded-lg transition-all duration-200 data-[state=active]:bg-background data-[state=active]:shadow-md data-[state=active]:text-primary border border-transparent data-[state=active]:border-primary/20 flex-1 sm:flex-none"
                       suppressHydrationWarning
                     >
                       {getCopy("homeModels.modelPage.sections.exterior")}
@@ -398,7 +407,7 @@ export const ModelPageContent = ({ modelData }: ModelPageContentProps) => {
                   {amoImages.length > 0 && (
                     <TabsTrigger 
                       value="furnished"
-                      className="px-3 sm:px-4 md:px-6 py-2 sm:py-2.5 md:py-3 text-xs sm:text-sm md:text-base font-semibold rounded-lg transition-all duration-200 data-[state=active]:bg-background data-[state=active]:shadow-md data-[state=active]:text-primary border border-transparent data-[state=active]:border-primary/20 flex-1 sm:flex-none"
+                      className="min-h-11 px-3 sm:px-4 md:px-6 py-2 sm:py-2.5 md:py-3 text-xs sm:text-sm md:text-base font-semibold rounded-lg transition-all duration-200 data-[state=active]:bg-background data-[state=active]:shadow-md data-[state=active]:text-primary border border-transparent data-[state=active]:border-primary/20 flex-1 sm:flex-none"
                       suppressHydrationWarning
                     >
                       {isEn ? FURNISHED_EN.section : (getCopy("homeModels.modelPage.sections.furnished") !== "homeModels.modelPage.sections.furnished" ? getCopy("homeModels.modelPage.sections.furnished") : "Amobladas")}
@@ -407,7 +416,7 @@ export const ModelPageContent = ({ modelData }: ModelPageContentProps) => {
                   {sections.virtualTour && (
                     <TabsTrigger 
                       value="virtualTour"
-                      className="px-3 sm:px-4 md:px-6 py-2 sm:py-2.5 md:py-3 text-xs sm:text-sm md:text-base font-semibold rounded-lg transition-all duration-200 data-[state=active]:bg-background data-[state=active]:shadow-md data-[state=active]:text-primary border border-transparent data-[state=active]:border-primary/20 flex-1 sm:flex-none"
+                      className="min-h-11 px-3 sm:px-4 md:px-6 py-2 sm:py-2.5 md:py-3 text-xs sm:text-sm md:text-base font-semibold rounded-lg transition-all duration-200 data-[state=active]:bg-background data-[state=active]:shadow-md data-[state=active]:text-primary border border-transparent data-[state=active]:border-primary/20 flex-1 sm:flex-none"
                       suppressHydrationWarning
                     >
                       {getCopy("homeModels.modelPage.sections.virtualTour")}
@@ -416,7 +425,7 @@ export const ModelPageContent = ({ modelData }: ModelPageContentProps) => {
                   {sections.floorplan && (
                     <TabsTrigger 
                       value="floorplan"
-                      className="px-3 sm:px-4 md:px-6 py-2 sm:py-2.5 md:py-3 text-xs sm:text-sm md:text-base font-semibold rounded-lg transition-all duration-200 data-[state=active]:bg-background data-[state=active]:shadow-md data-[state=active]:text-primary border border-transparent data-[state=active]:border-primary/20 flex-1 sm:flex-none"
+                      className="min-h-11 px-3 sm:px-4 md:px-6 py-2 sm:py-2.5 md:py-3 text-xs sm:text-sm md:text-base font-semibold rounded-lg transition-all duration-200 data-[state=active]:bg-background data-[state=active]:shadow-md data-[state=active]:text-primary border border-transparent data-[state=active]:border-primary/20 flex-1 sm:flex-none"
                       suppressHydrationWarning
                     >
                       {getCopy("homeModels.modelPage.sections.floorplan")}
@@ -425,7 +434,7 @@ export const ModelPageContent = ({ modelData }: ModelPageContentProps) => {
                   {sections.standardFeatures && (
                     <TabsTrigger 
                       value="standardFeatures"
-                      className="px-3 sm:px-4 md:px-6 py-2 sm:py-2.5 md:py-3 text-xs sm:text-sm md:text-base font-semibold rounded-lg transition-all duration-200 data-[state=active]:bg-background data-[state=active]:shadow-md data-[state=active]:text-primary border border-transparent data-[state=active]:border-primary/20 flex-1 sm:flex-none"
+                      className="min-h-11 px-3 sm:px-4 md:px-6 py-2 sm:py-2.5 md:py-3 text-xs sm:text-sm md:text-base font-semibold rounded-lg transition-all duration-200 data-[state=active]:bg-background data-[state=active]:shadow-md data-[state=active]:text-primary border border-transparent data-[state=active]:border-primary/20 flex-1 sm:flex-none"
                       suppressHydrationWarning
                     >
                       {getCopy("homeModels.modelPage.sections.standardFeatures")}
