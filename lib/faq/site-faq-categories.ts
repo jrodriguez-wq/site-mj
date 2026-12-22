@@ -213,7 +213,7 @@ export const SITE_FAQ_CATEGORIES: FAQCategory[] = [
       {
         question: "What if my warranty request isn't resolved in a reasonable time?",
         answer:
-          "If your original point of contact hasn't scheduled or resolved your request, call our main line at (239) 323-9797 and ask for warranty management — see the step-by-step process on our Warranty page, separate from the general customer care line.",
+          "If your original point of contact hasn't scheduled or resolved your request, call our main line at (239) 323-9797 and ask for warranty management — see the step-by-step process on our Warranty page.",
       },
       {
         question: "How do I file a formal Notice of Claim for a construction defect?",
